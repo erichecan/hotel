@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>加拿大酒店管理系统调研报告 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0f1f3d;
+    --navy2: #1a2f52;
+    --blue: #1e4db7;
+    --teal: #00b4d8;
+    --gold: #f0a500;
+    --green: #10b981;
+    --red: #ef4444;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --card: #ffffff;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0d3a6b 100%); color: white; padding: 72px 40px 60px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 6px 16px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; color: #90cdf4; }
+  .hero h1 { font-size: 42px; font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
+  .hero h1 span { color: var(--teal); }
+  .hero p { font-size: 18px; color: #94a3b8; max-width: 600px; margin: 0 auto 32px; }
+  .hero-meta { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+  .hero-meta-item { text-align: center; }
+  .hero-meta-item .num { font-size: 28px; font-weight: 800; color: var(--teal); }
+  .hero-meta-item .label { font-size: 13px; color: #94a3b8; }
+
+  /* Nav */
+  .nav { background: white; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; padding: 0 40px; display: flex; gap: 0; overflow-x: auto; }
+  .nav a { display: block; padding: 16px 20px; font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.2s; }
+  .nav a:hover { color: var(--blue); border-bottom-color: var(--blue); }
+
+  /* Sections */
+  .section { padding: 60px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-title { font-size: 28px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .section-title span { color: var(--blue); }
+  .section-sub { color: var(--muted); font-size: 16px; margin-bottom: 36px; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 60px 0; }
+
+  /* Cards */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .card-hover { transition: transform 0.2s, box-shadow 0.2s; }
+  .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+
+  /* Market grid */
+  .market-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .market-card { padding: 24px; }
+  .market-card .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+  .badge-canada { background: #dbeafe; color: #1d4ed8; }
+  .badge-intl { background: #f0fdf4; color: #15803d; }
+  .badge-enterprise { background: #fef3c7; color: #92400e; }
+  .market-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .market-card .origin { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .market-card .desc { font-size: 14px; color: var(--text); }
+  .market-card .stat { margin-top: 12px; font-size: 13px; color: var(--blue); font-weight: 600; }
+
+  /* Product section */
+  .product-block { margin-bottom: 56px; border-radius: 20px; border: 1px solid var(--border); overflow: hidden; background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .product-header { padding: 32px 36px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .product-header-left h2 { font-size: 26px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .product-header-left .tagline { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
+  .product-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+  .btn-primary { background: var(--blue); color: white; }
+  .btn-primary:hover { background: #1a3fa0; }
+  .btn-outline { border: 1.5px solid var(--border); color: var(--text); background: white; }
+  .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+  .product-price-tag { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px 22px; text-align: right; white-space: nowrap; }
+  .product-price-tag .price { font-size: 22px; font-weight: 800; color: var(--navy); }
+  .product-price-tag .price-note { font-size: 12px; color: var(--muted); }
+  .product-body { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 768px) { .product-body { grid-template-columns: 1fr; } }
+  .product-screenshot { background: var(--bg); display: flex; align-items: center; justify-content: center; min-height: 280px; overflow: hidden; border-right: 1px solid var(--border); }
+  .product-screenshot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .product-features { padding: 28px 32px; }
+  .product-features h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 14px; }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .feature-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: var(--text); }
+  .feature-list li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .product-all-features { padding: 24px 32px; border-top: 1px solid var(--border); background: var(--bg); }
+  .product-all-features h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 16px; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+  .feature-chip { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-size: 13px; color: var(--text); display: flex; align-items: center; gap: 6px; }
+  .feature-chip::before { content: '·'; color: var(--blue); font-size: 20px; line-height: 1; flex-shrink: 0; }
+
+  /* Check-in flow */
+  .checkin-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 900px) { .checkin-flow { grid-template-columns: 1fr; } }
+  .flow-card { padding: 28px; border-radius: 16px; }
+  .flow-card.a { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; }
+  .flow-card.b { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1px solid #bbf7d0; }
+  .flow-card.c { background: linear-gradient(135deg, #fefce8, #fef9c3); border: 1px solid #fde68a; }
+  .flow-num { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .flow-card.a .flow-num { color: #1d4ed8; }
+  .flow-card.b .flow-num { color: #15803d; }
+  .flow-card.c .flow-num { color: #92400e; }
+  .flow-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: var(--navy); }
+  .flow-steps { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .flow-steps li { font-size: 14px; padding-left: 20px; position: relative; color: var(--text); }
+  .flow-steps li::before { content: '→'; position: absolute; left: 0; color: var(--muted); }
+
+  /* Kiosk */
+  .kiosk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+  .kiosk-card { padding: 24px; border-radius: 14px; background: white; border: 1px solid var(--border); }
+  .kiosk-card .kiosk-icon { font-size: 32px; margin-bottom: 12px; }
+  .kiosk-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--navy); }
+  .kiosk-card p { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+  .kiosk-card .tag { display: inline-block; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; font-size: 12px; color: var(--text); margin-right: 4px; margin-top: 4px; }
+
+  /* Compliance */
+  .compliance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 768px) { .compliance-grid { grid-template-columns: 1fr; } }
+  .tax-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tax-table th { background: var(--navy); color: white; padding: 10px 14px; text-align: left; font-size: 13px; }
+  .tax-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+  .tax-table tr:nth-child(even) { background: var(--bg); }
+  .tax-table .rate { font-weight: 700; color: var(--blue); }
+  .compliance-card { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+  .compliance-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; color: var(--navy); }
+  .compliance-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .compliance-req { display: flex; flex-direction: column; gap: 10px; }
+  .req-item { display: flex; gap: 10px; font-size: 14px; }
+  .req-item .req-icon { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+  .req-icon.warn { background: #fef3c7; color: #92400e; }
+  .req-icon.must { background: #fee2e2; color: #991b1b; }
+  .req-icon.ok { background: #dcfce7; color: #166534; }
+
+  /* Pricing */
+  .pricing-table { width: 100%; border-collapse: collapse; font-size: 14px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .pricing-table th { background: var(--navy); color: white; padding: 14px 16px; text-align: left; font-size: 13px; }
+  .pricing-table td { padding: 13px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .pricing-table tr:nth-child(even) td { background: var(--bg); }
+  .pricing-table tr:last-child td { border-bottom: none; }
+  .pricing-table .highlight td { background: #eff6ff !important; }
+  .price-val { font-weight: 700; color: var(--navy); }
+  .price-best { color: var(--green); font-weight: 700; }
+
+  /* Recommendation */
+  .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .rec-card { padding: 28px; border-radius: 16px; background: white; border: 2px solid var(--border); }
+  .rec-card.featured { border-color: var(--blue); background: linear-gradient(135deg, #eff6ff, #fff); }
+  .rec-card .rec-type { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 10px; }
+  .rec-card h3 { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+  .rec-card .rec-price { font-size: 28px; font-weight: 900; color: var(--blue); margin: 12px 0; }
+  .rec-card .rec-price span { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .rec-card ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .rec-card ul li { font-size: 14px; display: flex; align-items: flex-start; gap: 7px; }
+  .rec-card ul li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+  .rec-note { margin-top: 14px; font-size: 13px; color: var(--muted); font-style: italic; }
+
+  /* Advice box */
+  .advice-box { background: linear-gradient(135deg, var(--navy), #0d3a6b); color: white; border-radius: 20px; padding: 40px; margin-top: 40px; }
+  .advice-box h3 { font-size: 22px; font-weight: 800; margin-bottom: 20px; color: var(--teal); }
+  .advice-items { display: flex; flex-direction: column; gap: 16px; }
+  .advice-item { display: flex; gap: 16px; }
+  .advice-num { flex-shrink: 0; width: 28px; height: 28px; background: var(--teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--navy); }
+  .advice-text h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; color: white; }
+  .advice-text p { font-size: 14px; color: #94a3b8; }
+
+  /* Comparison */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare-table th { background: var(--navy); color: white; padding: 12px 14px; text-align: center; font-size: 12px; }
+  .compare-table th:first-child { text-align: left; }
+  .compare-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: center; vertical-align: middle; }
+  .compare-table td:first-child { text-align: left; font-weight: 600; color: var(--navy); }
+  .compare-table tr:nth-child(even) td { background: var(--bg); }
+  .check { color: var(--green); font-size: 16px; }
+  .cross { color: var(--red); font-size: 16px; }
+  .partial { color: var(--gold); font-size: 14px; }
+
+  /* Footer */
+  .footer { background: var(--navy); color: #64748b; text-align: center; padding: 28px; font-size: 13px; }
+  .footer span { color: #94a3b8; }
+
+  /* Journey phases */
+  .journey-phase { margin-bottom: 28px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: white; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .journey-phase-header { padding: 20px 28px; display: flex; align-items: center; gap: 16px; }
+  .phase-num { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: white; flex-shrink: 0; }
+  .journey-phase-header h3 { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 2px; }
+  .journey-phase-header .phase-sub { font-size: 13px; color: var(--muted); }
+  .phase-modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); border-top: 1px solid var(--border); }
+  .phase-module { padding: 20px 24px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .phase-module h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .phase-module ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .phase-module ul li { font-size: 13px; color: var(--text); padding-left: 14px; position: relative; }
+  .phase-module ul li::before { content: '·'; position: absolute; left: 0; color: var(--blue); font-weight: 700; font-size: 16px; line-height: 1.3; }
+
+  /* OTA cards */
+  .ota-status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .ota-card { padding: 20px; border-radius: 14px; border: 2px solid; }
+  .ota-card.closed { border-color: #fca5a5; background: #fff5f5; }
+  .ota-card.open { border-color: #86efac; background: #f0fdf4; }
+  .ota-card.restricted { border-color: #fde68a; background: #fffbeb; }
+  .ota-card h4 { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .ota-card .ota-status { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+  .ota-card.closed .ota-status { background: #fee2e2; color: #991b1b; }
+  .ota-card.open .ota-status { background: #dcfce7; color: #166534; }
+  .ota-card.restricted .ota-status { background: #fef3c7; color: #92400e; }
+  .ota-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .channel-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 768px) { .channel-compare { grid-template-columns: 1fr; } }
+  .channel-card { padding: 24px; border-radius: 14px; background: white; border: 2px solid var(--border); }
+  .channel-card.recommended { border-color: var(--blue); background: linear-gradient(135deg, #eff6ff, #fff); }
+  .channel-card h4 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+  .channel-card .channel-price { font-size: 24px; font-weight: 800; color: var(--blue); margin: 10px 0 4px; }
+  .channel-card .channel-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .channel-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .channel-card ul li { font-size: 13px; display: flex; gap: 7px; }
+  .channel-card ul li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+  /* Offline */
+  .offline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 768px) { .offline-grid { grid-template-columns: 1fr; } }
+  .offline-report-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .offline-report-table th { background: var(--navy); color: white; padding: 10px 14px; text-align: left; font-size: 13px; }
+  .offline-report-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+  .offline-report-table tr:nth-child(even) { background: var(--bg); }
+  .offline-step { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 8px; }
+  .offline-step .step-icon { font-size: 20px; flex-shrink: 0; }
+  .offline-step h5 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+  .offline-step p { font-size: 13px; color: var(--muted); }
+
+  /* Utility */
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .tag-blue { background: #dbeafe; color: #1d4ed8; }
+  .tag-green { background: #dcfce7; color: #166534; }
+  .tag-orange { background: #ffedd5; color: #c2410c; }
+  .tag-purple { background: #ede9fe; color: #7c3aed; }
+  .callout { background: #fef9c3; border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 20px 0; font-size: 14px; color: #713f12; }
+  .callout strong { display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">市场调研报告 · 2026年6月</div>
+  <h1>加拿大酒店管理系统<br><span>Check-in 环节深度调研</span></h1>
+  <p>覆盖主流 PMS 产品功能对比、自助 Check-in 方案、加拿大合规要求及定价建议</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="num">6</div><div class="label">主流产品</div></div>
+    <div class="hero-meta-item"><div class="num">3</div><div class="label">加拿大本土品牌</div></div>
+    <div class="hero-meta-item"><div class="num">3</div><div class="label">Check-in 方式</div></div>
+    <div class="hero-meta-item"><div class="num">10+</div><div class="label">省级税率</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#market">市场格局</a>
+  <a href="#checkin">Check-in 生态</a>
+  <a href="#products">主流产品</a>
+  <a href="#comparison">功能对比</a>
+  <a href="#compliance">加拿大合规</a>
+  <a href="#pricing">定价分析</a>
+  <a href="#advice">定价建议</a>
+  <a href="#offline">离线方案</a>
+  <a href="#ota">OTA 渠道</a>
+  <a href="#journey">宾客旅程模块</a>
+</nav>
+
+<!-- MARKET -->
+<div id="market" class="section">
+  <div class="section-title">市场格局 <span>— 谁在做加拿大市场</span></div>
+  <div class="section-sub">加拿大以独立酒店为主（占比 63.76%），云端 PMS 已占市场 64.92%，三家本土公司处于本地化优势位置</div>
+  <div class="market-grid">
+    <div class="card card-hover market-card">
+      <span class="badge badge-canada">加拿大本土</span>
+      <h3>WebRezPro</h3>
+      <div class="origin">卡尔加里，阿尔伯塔 · 2003年</div>
+      <div class="desc">中小独立酒店首选，加拿大 Hotel Tech Report #1，2,000+ 物业，50+ 国家</div>
+      <div class="stat">$5/房/月起，最低 $60/月 · 125+ 集成合作伙伴</div>
+    </div>
+    <div class="card card-hover market-card">
+      <span class="badge badge-canada">加拿大本土</span>
+      <h3>RoomKey PMS</h3>
+      <div class="origin">温哥华，BC · 20年历史</div>
+      <div class="desc">管理 70,000+ 间客房，北美范围，99.5% 正常运行时间，团队均为前酒店从业者</div>
+      <div class="stat">询价制 · 100+ 第三方集成</div>
+    </div>
+    <div class="card card-hover market-card">
+      <span class="badge badge-canada">加拿大本土</span>
+      <h3>Maestro PMS</h3>
+      <div class="origin">马卡姆，安大略 · 40+ 年历史</div>
+      <div class="desc">豪华度假村、多物业集团首选，20+ 集成模块，支持云/私有云/本地部署</div>
+      <div class="stat">询价制 · 支持复杂运营场景</div>
+    </div>
+    <div class="card card-hover market-card">
+      <span class="badge badge-intl">国际品牌</span>
+      <h3>Mews</h3>
+      <div class="origin">荷兰 · 全球 85+ 国家</div>
+      <div class="desc">现代精品酒店首选，全 Web 界面，1,000+ 集成，Sage 50 Canada 直连</div>
+      <div class="stat">CAD $600–1,200/月（20–50房）</div>
+    </div>
+    <div class="card card-hover market-card">
+      <span class="badge badge-intl">国际品牌</span>
+      <h3>Cloudbeds</h3>
+      <div class="origin">美国 · 覆盖 150 国家</div>
+      <div class="desc">450+ OTA 渠道，AI 因果定价引擎，2026 HotelTech Award 最佳 PMS，加拿大各省均有客户</div>
+      <div class="stat">$180–$550/月（20–50房）</div>
+    </div>
+    <div class="card card-hover market-card">
+      <span class="badge badge-enterprise">企业级</span>
+      <h3>Oracle OPERA Cloud</h3>
+      <div class="origin">美国 · 全球 3,500+ 物业</div>
+      <div class="desc">大型连锁酒店行业标准，1,200+ 集成合作伙伴，支持 Ariane 自助 kiosk</div>
+      <div class="stat">$15–$60/房/月 · 报价制</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CHECK-IN -->
+<div id="checkin" class="section">
+  <div class="section-title">Check-in 生态 <span>— 三种方式并行</span></div>
+  <div class="section-sub">现代酒店同时提供前台人工、手机自助、大堂 Kiosk 三种入住方式，宾客自由选择</div>
+
+  <div class="checkin-flow">
+    <div class="flow-card a">
+      <div class="flow-num">方式 A · 员工端</div>
+      <h3>前台 Check-in</h3>
+      <ul class="flow-steps">
+        <li>时间轴房态日历找到预订</li>
+        <li>核实宾客身份（姓名/证件）</li>
+        <li>拖拽分配具体房间号</li>
+        <li>信用卡预授权（Token 化）</li>
+        <li>完成，房态自动更新为 Occupied</li>
+      </ul>
+    </div>
+    <div class="flow-card b">
+      <div class="flow-num">方式 B · 手机预办理</div>
+      <h3>Mobile Check-in</h3>
+      <ul class="flow-steps">
+        <li>入住前 24-48h 自动发短信/邮件</li>
+        <li>宾客在手机浏览器打开（无需 App）</li>
+        <li>填写/确认个人信息</li>
+        <li>上传证件照片（护照/驾照）</li>
+        <li>电子签署住宿协议</li>
+        <li>预付余款，获取房间号</li>
+        <li>直接到房间，绕过前台排队</li>
+      </ul>
+    </div>
+    <div class="flow-card c">
+      <div class="flow-num">方式 C · 大堂 Kiosk</div>
+      <h3>自助机 Check-in</h3>
+      <ul class="flow-steps">
+        <li>扫描二维码或输入姓名/预订号</li>
+        <li>确认预订信息</li>
+        <li>前置摄像头采集证件（Cloudbeds）</li>
+        <li>触屏手写签名住宿协议（Mews）</li>
+        <li>信用卡刷卡付款</li>
+        <li>打印实体 RFID 房卡</li>
+        <li>显示房间号 + 楼层地图</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<hr class="divider">
+
+<!-- PRODUCTS -->
+<div id="products" class="section">
+  <div class="section-title">主流产品 <span>— 功能详解</span></div>
+  <div class="section-sub">基于官网实地调研，包含实际界面截图和完整功能清单</div>
+
+  <!-- MEWS -->
+  <div class="product-block">
+    <div class="product-header">
+      <div class="product-header-left">
+        <h2>Mews</h2>
+        <div class="tagline">现代精品酒店首选 · 全 Web 无需安装 · 1,000+ 集成 · 全球 85+ 国家</div>
+        <div class="product-links">
+          <a href="https://www.mews.com" target="_blank" class="btn btn-primary">官网 mews.com</a>
+          <a href="https://www.mews.com/en/products/property-management-system" target="_blank" class="btn btn-outline">PMS 产品页</a>
+          <a href="https://www.mews.com/en/products/guest-experience" target="_blank" class="btn btn-outline">宾客体验</a>
+          <a href="https://www.mews.com/en/pricing" target="_blank" class="btn btn-outline">定价页</a>
+        </div>
+      </div>
+      <div class="product-price-tag">
+        <div class="price">CAD $600–1,200</div>
+        <div class="price-note">/月 · 20–50 间房估算</div>
+        <div class="price-note" style="margin-top:4px;">报价制，含 OTA + 宾客体验</div>
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-screenshot">
+        <img src="./screenshots/mews-ui.png" alt="Mews PMS Timeline 界面" onerror="this.style.display='none';this.parentNode.innerHTML='<div style=\'padding:40px;text-align:center;color:#94a3b8\'>Mews Timeline 房态视图<br>深蓝色调，拖拽式日历布局</div>'">
+      </div>
+      <div class="product-features">
+        <h4>Check-in 核心功能</h4>
+        <ul class="feature-list">
+          <li>Timeline 视图：可拖拽分配房间，实时同步</li>
+          <li>Guest Portal：手机预办理，无需 App</li>
+          <li>Mews Kiosk：平板自助机，触屏签名</li>
+          <li>电子签署住宿协议</li>
+          <li>信用卡 Token 化，PCI DSS 合规</li>
+          <li>到店前 Upsell：升级房型、早餐、附加服务</li>
+          <li>宾客双向消息，AI Smart Tips</li>
+          <li>Sage 50 Canada 直连集成</li>
+        </ul>
+        <div class="tag-list">
+          <span class="tag tag-blue">加拿大支持</span>
+          <span class="tag tag-green">CAD 货币</span>
+          <span class="tag tag-orange">GST/HST 可配置</span>
+          <span class="tag tag-purple">英法双语</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-all-features">
+      <h4>全部功能模块</h4>
+      <div class="feature-grid">
+        <div class="feature-chip">集中预订日历 Timeline</div>
+        <div class="feature-chip">智能宾客信息窗口</div>
+        <div class="feature-chip">自动化宾客通讯</div>
+        <div class="feature-chip">Business Intelligence 仪表盘</div>
+        <div class="feature-chip">Google Ads 效果追踪</div>
+        <div class="feature-chip">AI 绩效摘要分析</div>
+        <div class="feature-chip">10+ 内置 BI 看板</div>
+        <div class="feature-chip">实时存款/余额/应收更新</div>
+        <div class="feature-chip">日度试算表与审计追踪</div>
+        <div class="feature-chip">智能账单路由</div>
+        <div class="feature-chip">客房实时保洁 App</div>
+        <div class="feature-chip">延迟退房即时通知</div>
+        <div class="feature-chip">员工交班减少差错</div>
+        <div class="feature-chip">数字 Check-in/Check-out</div>
+        <div class="feature-chip">自助 Kiosk（平板模式）</div>
+        <div class="feature-chip">AI 个性化 Smart Tips</div>
+        <div class="feature-chip">忠诚度计划集成</div>
+        <div class="feature-chip">统一支付方式管理</div>
+        <div class="feature-chip">直销预订引擎</div>
+        <div class="feature-chip">早退/升级/附加 Upsell</div>
+        <div class="feature-chip">会议室/停车位预订</div>
+        <div class="feature-chip">团体预订管理</div>
+        <div class="feature-chip">AI 收益管理（Atomize）</div>
+        <div class="feature-chip">Booking.com 直连</div>
+        <div class="feature-chip">Expedia 直连</div>
+        <div class="feature-chip">Airbnb 直连</div>
+        <div class="feature-chip">GDS 全球分销</div>
+        <div class="feature-chip">1,000+ Marketplace 集成</div>
+        <div class="feature-chip">Open API 访问</div>
+        <div class="feature-chip">Sage 50 Canada 集成</div>
+        <div class="feature-chip">多货币（含 CAD）</div>
+        <div class="feature-chip">多物业统一管理</div>
+        <div class="feature-chip">维修工单追踪</div>
+        <div class="feature-chip">宾客档案跨住宿历史</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOUDBEDS -->
+  <div class="product-block">
+    <div class="product-header">
+      <div class="product-header-left">
+        <h2>Cloudbeds</h2>
+        <div class="tagline">450+ OTA 渠道 · AI 因果定价引擎 · 2026 HotelTech 最佳 PMS · 150 国家</div>
+        <div class="product-links">
+          <a href="https://www.cloudbeds.com" target="_blank" class="btn btn-primary">官网 cloudbeds.com</a>
+          <a href="https://www.cloudbeds.com/hotel-management-software/" target="_blank" class="btn btn-outline">PMS 产品</a>
+          <a href="https://www.cloudbeds.com/solutions/guest-experience/" target="_blank" class="btn btn-outline">宾客体验</a>
+          <a href="https://www.cloudbeds.com/pricing/" target="_blank" class="btn btn-outline">定价页</a>
+        </div>
+      </div>
+      <div class="product-price-tag">
+        <div class="price">$180–$550</div>
+        <div class="price-note">/月 USD · 20–50 间房估算</div>
+        <div class="price-note" style="margin-top:4px;">SaaS 固定月费，无预订佣金</div>
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-screenshot">
+        <img src="./screenshots/cloudbeds-ui.png" alt="Cloudbeds PMS 仪表盘" onerror="this.style.display='none';this.parentNode.innerHTML='<div style=\'padding:40px;text-align:center;color:#94a3b8\'>Cloudbeds Dashboard<br>深蓝白色调，今日入住/退房数据卡片</div>'">
+      </div>
+      <div class="product-features">
+        <h4>Check-in 核心功能</h4>
+        <ul class="feature-list">
+          <li>Calendar 房态日历：色块区分状态，拖拽换房</li>
+          <li>一键 Check-in/Check-out</li>
+          <li>Digital Check-in：入住前短信/邮件链接</li>
+          <li>Kiosk Mode：平板锁屏模式，前置摄像头采集证件</li>
+          <li>iOS Guided Access / Android App Pinning 防误操作</li>
+          <li>身份核验：姓名+入住日期+预订号多组合</li>
+          <li>支持上传证件照片（护照/驾照）</li>
+          <li>AI Chatbot 24/7 宾客问询</li>
+          <li>GST/HST 各省税率配置，BC/ON/MB 专属模板</li>
+        </ul>
+        <div class="tag-list">
+          <span class="tag tag-blue">加拿大各省支持</span>
+          <span class="tag tag-green">GST/HST 模板</span>
+          <span class="tag tag-orange">PCI DSS L1</span>
+          <span class="tag tag-purple">450+ OTA</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-all-features">
+      <h4>全部功能模块</h4>
+      <div class="feature-grid">
+        <div class="feature-chip">PMS 预订看板（Reservation Board）</div>
+        <div class="feature-chip">房态日历（Calendar View）</div>
+        <div class="feature-chip">实时入住率 / ADR / RevPAR</div>
+        <div class="feature-chip">Walk-in 即时创建预订</div>
+        <div class="feature-chip">团体批量 Check-in</div>
+        <div class="feature-chip">多物业统一管理</div>
+        <div class="feature-chip">Spaces（会议室/停车位）</div>
+        <div class="feature-chip">超卖保护</div>
+        <div class="feature-chip">Channel Manager 450+ OTA</div>
+        <div class="feature-chip">Booking.com / Expedia / Airbnb</div>
+        <div class="feature-chip">Vrbo / Hotels.com / Agoda</div>
+        <div class="feature-chip">零额外渠道佣金</div>
+        <div class="feature-chip">直销 Booking Engine</div>
+        <div class="feature-chip">数字 Check-in 全流程</div>
+        <div class="feature-chip">Kiosk 平板自助机</div>
+        <div class="feature-chip">统一消息 Inbox</div>
+        <div class="feature-chip">AI 聊天机器人</div>
+        <div class="feature-chip">动态定价引擎</div>
+        <div class="feature-chip">Signals AI 因果定价（4B+数据/小时）</div>
+        <div class="feature-chip">竞对价格实时监控</div>
+        <div class="feature-chip">90天内 95% 预测准确率</div>
+        <div class="feature-chip">Guest CRM 360° 档案</div>
+        <div class="feature-chip">AI 营销活动</div>
+        <div class="feature-chip">口碑管理</div>
+        <div class="feature-chip">官网建站（转化优化）</div>
+        <div class="feature-chip">保洁状态实时追踪</div>
+        <div class="feature-chip">维修工单管理</div>
+        <div class="feature-chip">80+ 内置报表</div>
+        <div class="feature-chip">税务报表（GST/HST 拆分）</div>
+        <div class="feature-chip">Excel / CSV / PDF 导出</div>
+        <div class="feature-chip">Cloudbeds Payments 一体化</div>
+        <div class="feature-chip">PCI DSS Level 1 合规</div>
+        <div class="feature-chip">350+ Marketplace 集成</div>
+        <div class="feature-chip">Open API</div>
+        <div class="feature-chip">Cloudbeds University 培训库</div>
+        <div class="feature-chip">24/7/365 实时支持</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEBREZPRO -->
+  <div class="product-block">
+    <div class="product-header">
+      <div class="product-header-left">
+        <h2>WebRezPro</h2>
+        <div class="tagline">加拿大本土 #1 · 卡尔加里 · 最透明定价 · 125+ 集成 · 无预订佣金</div>
+        <div class="product-links">
+          <a href="https://webrezpro.com" target="_blank" class="btn btn-primary">官网 webrezpro.com</a>
+          <a href="https://webrezpro.com/hotel-management-software/" target="_blank" class="btn btn-outline">功能页</a>
+          <a href="https://webrezpro.com/pricing/" target="_blank" class="btn btn-outline">定价页</a>
+        </div>
+      </div>
+      <div class="product-price-tag">
+        <div class="price price-best">$5/房/月起</div>
+        <div class="price-note">最低 $60/月 · 市场最低价</div>
+        <div class="price-note" style="margin-top:4px;">无预订佣金，完全透明</div>
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-screenshot">
+        <img src="./screenshots/webrezpro-ui.png" alt="WebRezPro 界面" onerror="this.style.display='none';this.parentNode.innerHTML='<div style=\'padding:40px;text-align:center;color:#94a3b8\'>WebRezPro 前台管理界面<br>功能完整，本地化彻底</div>'">
+      </div>
+      <div class="product-features">
+        <h4>Check-in 核心功能</h4>
+        <ul class="feature-list">
+          <li>按姓名或确认号快速检索，支持批量打印</li>
+          <li>数字化宾客协议（在线填写，自动触发自助入住）</li>
+          <li>无纸化入住：平板/手机电子签名</li>
+          <li>宾客自助 Check-in（手机端）</li>
+          <li>团体批量 Check-in</li>
+          <li>候补名单（支持在线候补）</li>
+          <li>VIP 标记 + 前台提醒日历</li>
+          <li>分拆账单（独立开票）</li>
+          <li>现金/信用卡/支票/借记卡/退款</li>
+          <li>礼品卡在线销售</li>
+        </ul>
+        <div class="tag-list">
+          <span class="tag tag-blue">加拿大 #1</span>
+          <span class="tag tag-green">GST/HST 原生支持</span>
+          <span class="tag tag-orange">Moneris 集成</span>
+          <span class="tag tag-purple">英法双语</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-all-features">
+      <h4>全部功能模块</h4>
+      <div class="feature-grid">
+        <div class="feature-chip">每晚预订管理</div>
+        <div class="feature-chip">每小时预订（会议室等）</div>
+        <div class="feature-chip">邮件模板自动发送</div>
+        <div class="feature-chip">入住/退房批量打印</div>
+        <div class="feature-chip">数字宾客协议</div>
+        <div class="feature-chip">无纸化电子签名</div>
+        <div class="feature-chip">分拆账单（Folio）</div>
+        <div class="feature-chip">宾客附加收费</div>
+        <div class="feature-chip">提醒日历（前台/维护）</div>
+        <div class="feature-chip">预订备注与 VIP 提醒</div>
+        <div class="feature-chip">POS 非住客零售</div>
+        <div class="feature-chip">现金/卡/支票/借记卡</div>
+        <div class="feature-chip">退款处理</div>
+        <div class="feature-chip">宾客档案（回头客识别）</div>
+        <div class="feature-chip">企业账户追踪</div>
+        <div class="feature-chip">宾客账本（余额/预付款）</div>
+        <div class="feature-chip">团体管理（房间段/主账单）</div>
+        <div class="feature-chip">虚拟单元（多房合并售卖）</div>
+        <div class="feature-chip">候补名单（在线候补）</div>
+        <div class="feature-chip">礼品卡（在线销售）</div>
+        <div class="feature-chip">忠诚度积分与兑换</div>
+        <div class="feature-chip">灵活定价规则</div>
+        <div class="feature-chip">价格限制管理</div>
+        <div class="feature-chip">免佣金直销 Booking Engine</div>
+        <div class="feature-chip">自助手机 Check-in</div>
+        <div class="feature-chip">客房清洁状态追踪</div>
+        <div class="feature-chip">维护管理</div>
+        <div class="feature-chip">GST/HST/QST 自动计算</div>
+        <div class="feature-chip">PIPEDA 合规</div>
+        <div class="feature-chip">Interac / Moneris 集成</div>
+        <div class="feature-chip">会计系统对接</div>
+        <div class="feature-chip">多维度运营报表</div>
+        <div class="feature-chip">系统权限管理</div>
+        <div class="feature-chip">操作日志审计</div>
+        <div class="feature-chip">125+ 合作伙伴集成</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROOMKEY -->
+  <div class="product-block">
+    <div class="product-header">
+      <div class="product-header-left">
+        <h2>RoomKey PMS</h2>
+        <div class="tagline">温哥华本土 · 70,000+ 间房 · 99.5% 正常运行 · AI 营销 Pulse · 一体化支付</div>
+        <div class="product-links">
+          <a href="https://www.roomkeypms.com" target="_blank" class="btn btn-primary">官网 roomkeypms.com</a>
+          <a href="https://www.roomkeypms.com/features/" target="_blank" class="btn btn-outline">功能页</a>
+        </div>
+      </div>
+      <div class="product-price-tag">
+        <div class="price">询价</div>
+        <div class="price-note">需联系销售</div>
+        <div class="price-note" style="margin-top:4px;">本地支持 · 604-984-6001</div>
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-screenshot">
+        <img src="./screenshots/roomkey-ui.png" alt="RoomKey PMS 界面" onerror="this.style.display='none';this.parentNode.innerHTML='<div style=\'padding:40px;text-align:center;color:#94a3b8\'>RoomKey PMS 前台管理界面<br>含 Front Desk / Reservations / Reports 主菜单</div>'">
+      </div>
+      <div class="product-features">
+        <h4>核心亮点功能</h4>
+        <ul class="feature-list">
+          <li>Pulse：AI 驱动营销内容生成 + 宾客个性化沟通</li>
+          <li>Embedded Payments：PMS/移动/设备三端一体支付</li>
+          <li>Mobile Guest：完整移动端宾客旅程（含无接触 Check-in）</li>
+          <li>Profile Match &amp; Merge：AI 识别合并重复宾客档案</li>
+          <li>Guestfolio：自动化预订通信（入住前/后邮件）</li>
+          <li>Capital：酒店快速融资增长资本</li>
+          <li>Direct &amp; Distribution（CRS）：中央预订系统</li>
+          <li>100+ 集成（ASSA ABLOY、dormakaba、TripAdvisor）</li>
+          <li>99.5% 正常运行时间 SLA</li>
+          <li>PCI 3.2 合规支付</li>
+        </ul>
+        <div class="tag-list">
+          <span class="tag tag-blue">温哥华本土</span>
+          <span class="tag tag-green">PCI 3.2</span>
+          <span class="tag tag-orange">AI Pulse</span>
+          <span class="tag tag-purple">99.5% SLA</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-all-features">
+      <h4>全部功能模块（按宾客旅程）</h4>
+      <div class="feature-grid">
+        <div class="feature-chip">OTA 实时同步价格/库存</div>
+        <div class="feature-chip">宾客信息与价格一览预订视图</div>
+        <div class="feature-chip">Guestfolio 预订通信自动化</div>
+        <div class="feature-chip">Profile Match &amp; Merge AI 去重</div>
+        <div class="feature-chip">移动端就绪 Booking Engine</div>
+        <div class="feature-chip">入住时升级销售</div>
+        <div class="feature-chip">宾客偏好个性化记录</div>
+        <div class="feature-chip">单窗口多任务 Check-in</div>
+        <div class="feature-chip">PCI 3.2 合规宾客数据保护</div>
+        <div class="feature-chip">平板实时客房状态管理</div>
+        <div class="feature-chip">CRM 自定义字段宾客档案</div>
+        <div class="feature-chip">可视化客房库存管理</div>
+        <div class="feature-chip">维护任务追踪与修复</div>
+        <div class="feature-chip">物业仪表盘（预订/效率/状态）</div>
+        <div class="feature-chip">员工权限与操作日志</div>
+        <div class="feature-chip">账单流程优化（Folio Management）</div>
+        <div class="feature-chip">自定义报表（运营/PACE）</div>
+        <div class="feature-chip">报表向导构建工具</div>
+        <div class="feature-chip">财务与企业账户管理</div>
+        <div class="feature-chip">高效团队批量入住</div>
+        <div class="feature-chip">高效退房流程</div>
+        <div class="feature-chip">BringBack 召回营销活动</div>
+        <div class="feature-chip">邮件列表构建与管理</div>
+        <div class="feature-chip">声誉管理（口碑监控）</div>
+        <div class="feature-chip">Pulse AI 营销内容生成</div>
+        <div class="feature-chip">Embedded Payments 一体支付</div>
+        <div class="feature-chip">Capital 酒店融资</div>
+        <div class="feature-chip">CRS 中央预订系统</div>
+        <div class="feature-chip">Mobile Guest 完整移动旅程</div>
+        <div class="feature-chip">100+ 系统集成</div>
+        <div class="feature-chip">IDeaS / Duetto 收益管理</div>
+        <div class="feature-chip">99.5% 正常运行时间</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- COMPARISON -->
+<div id="comparison" class="section">
+  <div class="section-title">功能对比 <span>— 四款产品横向比较</span></div>
+  <div class="section-sub">基于官网信息整理，✓ 原生支持 · ◑ 需额外配置/集成 · ✗ 不支持</div>
+  <div style="overflow-x:auto;">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="width:220px;">功能维度</th>
+          <th>WebRezPro<br><small>加拿大本土</small></th>
+          <th>RoomKey<br><small>加拿大本土</small></th>
+          <th>Mews<br><small>荷兰国际</small></th>
+          <th>Cloudbeds<br><small>美国国际</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="5" style="background:#0f1f3d;color:#90cdf4;font-weight:700;font-size:12px;letter-spacing:1px;padding:10px 14px;">CHECK-IN 功能</td></tr>
+        <tr><td>前台 Check-in（员工端）</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>手机预办理 Check-in</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Kiosk 平板自助机</td><td><span class="partial">◑</span> 第三方</td><td><span class="partial">◑</span> 第三方</td><td><span class="check">✓</span> 原生</td><td><span class="check">✓</span> 原生</td></tr>
+        <tr><td>证件照片采集</td><td><span class="check">✓</span></td><td><span class="partial">◑</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span> 摄像头</td></tr>
+        <tr><td>电子签署住宿协议</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td colspan="5" style="background:#0f1f3d;color:#90cdf4;font-weight:700;font-size:12px;letter-spacing:1px;padding:10px 14px;">OTA 与渠道管理</td></tr>
+        <tr><td>Booking.com 直连</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Expedia 直连</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Airbnb 集成</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>渠道总数</td><td>125+</td><td>主流 OTA</td><td>1,000+ 集成</td><td>450+ OTA</td></tr>
+        <tr><td>额外渠道佣金</td><td><span class="check">✓</span> 无</td><td><span class="check">✓</span> 无</td><td><span class="check">✓</span> 无</td><td><span class="check">✓</span> 无</td></tr>
+        <tr><td colspan="5" style="background:#0f1f3d;color:#90cdf4;font-weight:700;font-size:12px;letter-spacing:1px;padding:10px 14px;">加拿大本地化</td></tr>
+        <tr><td>GST/HST 原生支持</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="partial">◑</span> 可配置</td><td><span class="check">✓</span> 省级模板</td></tr>
+        <tr><td>QST（魁北克）支持</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="partial">◑</span> 可配置</td><td><span class="partial">◑</span></td></tr>
+        <tr><td>Interac / Moneris 支付</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="partial">◑</span></td><td><span class="partial">◑</span></td></tr>
+        <tr><td>英法双语界面</td><td><span class="check">✓</span></td><td><span class="partial">◑</span></td><td><span class="check">✓</span></td><td><span class="partial">◑</span></td></tr>
+        <tr><td>PIPEDA 合规</td><td><span class="check">✓</span></td><td><span class="check">✓</span> PCI 3.2</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>加拿大本地支持团队</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td colspan="5" style="background:#0f1f3d;color:#90cdf4;font-weight:700;font-size:12px;letter-spacing:1px;padding:10px 14px;">收益 / 报表 / AI</td></tr>
+        <tr><td>动态定价引擎</td><td><span class="partial">◑</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span> Atomize</td><td><span class="check">✓</span> Signals AI</td></tr>
+        <tr><td>竞对价格监控</td><td><span class="cross">✗</span></td><td><span class="partial">◑</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>AI 营销功能</td><td><span class="cross">✗</span></td><td><span class="check">✓</span> Pulse</td><td><span class="check">✓</span> Smart Tips</td><td><span class="check">✓</span> Signals</td></tr>
+        <tr><td>内置报表数量</td><td>多维度</td><td>自定义+向导</td><td>10+ BI 看板</td><td>80+</td></tr>
+        <tr><td colspan="5" style="background:#0f1f3d;color:#90cdf4;font-weight:700;font-size:12px;letter-spacing:1px;padding:10px 14px;">定价透明度</td></tr>
+        <tr><td>官网公示价格</td><td><span class="check">✓</span> $5/房/月</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td>小型酒店月费估算</td><td>$60–$250</td><td>询价</td><td>$450–$900</td><td>$180–$550</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- COMPLIANCE -->
+<div id="compliance" class="section">
+  <div class="section-title">加拿大合规要求 <span>— PMS 必须支持的能力</span></div>
+  <div class="section-sub">税务计算、隐私法规、魁北克 Law 25 是加拿大市场进入门槛，不可忽视</div>
+
+  <div class="compliance-grid">
+    <div>
+      <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px;">各省税率一览</h3>
+      <table class="tax-table">
+        <thead><tr><th>省份/地区</th><th>税种</th><th>税率合计</th></tr></thead>
+        <tbody>
+          <tr><td>阿尔伯塔（AB）</td><td>GST</td><td class="rate">5%</td></tr>
+          <tr><td>英属哥伦比亚（BC）</td><td>GST + PST</td><td class="rate">12%</td></tr>
+          <tr><td>安大略（ON）</td><td>HST</td><td class="rate">13%</td></tr>
+          <tr><td>魁北克（QC）</td><td>GST + QST</td><td class="rate">14.975%</td></tr>
+          <tr><td>新斯科舍（NS）</td><td>HST</td><td class="rate">14%</td></tr>
+          <tr><td>新不伦瑞克（NB）</td><td>HST</td><td class="rate">15%</td></tr>
+          <tr><td>PEI / 纽芬兰</td><td>HST</td><td class="rate">15%</td></tr>
+          <tr><td>育空/西北/努纳武特</td><td>GST</td><td class="rate">5%</td></tr>
+          <tr><td>多伦多（市政附加）</td><td>MAT（临时）</td><td class="rate">+8.5%</td></tr>
+          <tr><td>蒙特利尔（市政附加）</td><td>住宿税</td><td class="rate">+3.5%</td></tr>
+          <tr><td>温哥华（市政附加）</td><td>MRDT + DMF</td><td class="rate">+7%</td></tr>
+        </tbody>
+      </table>
+      <div class="callout" style="margin-top:16px;">
+        <strong>⚠️ 免税情形</strong>每日房费 $20 以下；连续住宿 1 个月以上（长期居住性质）。PMS 需能识别并自动豁免。
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div class="compliance-card">
+        <h3>PIPEDA（联邦隐私法）</h3>
+        <div class="sub">适用于所有加拿大私营酒店</div>
+        <div class="compliance-req">
+          <div class="req-item"><div class="req-icon must">!</div><div>收集宾客信息前必须获得明示同意</div></div>
+          <div class="req-item"><div class="req-icon must">!</div><div>营销数据留存 12-24 个月，到期须删除/匿名化</div></div>
+          <div class="req-item"><div class="req-icon must">!</div><div>数据泄露须在 24 小时内上报隐私专员办公室</div></div>
+          <div class="req-item"><div class="req-icon warn">?</div><div>宾客有权查询和删除自己的数据</div></div>
+          <div class="req-item"><div class="req-icon ok">✓</div><div>PMS 需支持：数据加密、访问控制、审计日志</div></div>
+        </div>
+      </div>
+      <div class="compliance-card">
+        <h3>魁北克 Law 25</h3>
+        <div class="sub">比 PIPEDA 更严格，在魁北克运营必须额外满足</div>
+        <div class="compliance-req">
+          <div class="req-item"><div class="req-icon must">!</div><div>采购任何新 PMS 前必须完成<strong>隐私影响评估（PIA）</strong></div></div>
+          <div class="req-item"><div class="req-icon must">!</div><div>每项数据处理目的需<strong>单独明示同意</strong>，16岁以下需父母同意</div></div>
+          <div class="req-item"><div class="req-icon must">!</div><div>必须指定<strong>专职隐私官</strong>，默认责任人为 CEO</div></div>
+          <div class="req-item"><div class="req-icon warn">!</div><div>违规最高罚款 <strong>CAD 1,000 万</strong>或全球营业额 2%</div></div>
+          <div class="req-item"><div class="req-icon ok">✓</div><div>PMS 需要：细粒度同意管理、完整审计日志、数据删除功能</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PRICING -->
+<div id="pricing" class="section">
+  <div class="section-title">定价分析 <span>— 20–50 间房小型酒店</span></div>
+  <div class="section-sub">含 PMS 月费、kiosk 硬件、门锁改造的综合成本估算</div>
+  <div style="overflow-x:auto;">
+    <table class="pricing-table">
+      <thead>
+        <tr>
+          <th>产品</th>
+          <th>月费（20–50房）</th>
+          <th>定价模式</th>
+          <th>OTA 佣金</th>
+          <th>支付手续费</th>
+          <th>Kiosk 支持</th>
+          <th>适合场景</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>WebRezPro</strong><br><small>卡尔加里 · 加拿大本土</small></td>
+          <td><span class="price-best">$60–$250 USD/月</span><br><small>$5/房/月起</small></td>
+          <td>透明按房计费</td>
+          <td>无</td>
+          <td>正常费率</td>
+          <td>第三方集成</td>
+          <td>预算有限的小型独立酒店</td>
+        </tr>
+        <tr class="highlight">
+          <td><strong>Cloudbeds</strong><br><small>美国 · 加拿大各省有客户</small></td>
+          <td><span class="price-val">$180–$550 USD/月</span></td>
+          <td>SaaS 固定月费，询价</td>
+          <td>无</td>
+          <td>~2.5–3%</td>
+          <td>✓ 原生</td>
+          <td>重视 OTA 管理和 AI 定价的成长型酒店</td>
+        </tr>
+        <tr>
+          <td><strong>Mews</strong><br><small>荷兰 · Sage 50 Canada</small></td>
+          <td><span class="price-val">$450–$900 USD/月</span><br><small>（≈CAD $600–1,200）</small></td>
+          <td>报价制，模块可选</td>
+          <td>无</td>
+          <td>1.5–2.5%</td>
+          <td>✓ 原生</td>
+          <td>精品酒店，重视宾客体验和数字钥匙</td>
+        </tr>
+        <tr>
+          <td><strong>RoomKey PMS</strong><br><small>温哥华 · 本土支持</small></td>
+          <td><span class="price-val">询价</span></td>
+          <td>询价，含 AI Pulse</td>
+          <td>无</td>
+          <td>内建支付</td>
+          <td>第三方集成</td>
+          <td>重视本地支持和 AI 营销的独立酒店</td>
+        </tr>
+        <tr>
+          <td><strong>Oracle OPERA Cloud</strong><br><small>美国 · 企业级</small></td>
+          <td><span class="price-val">$500–$2,000+/月</span></td>
+          <td>按模块企业授权</td>
+          <td>无</td>
+          <td>OPI 集成</td>
+          <td>✓ Ariane</td>
+          <td>大型连锁酒店、度假村</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin:32px 0 16px;">一次性硬件投入（20–50 间房估算）</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
+    <div class="card" style="padding:20px;">
+      <div style="font-size:22px;margin-bottom:8px;">🖥️</div>
+      <div style="font-weight:700;margin-bottom:4px;">Kiosk 硬件</div>
+      <div style="font-size:22px;font-weight:800;color:var(--blue);">CAD $1,500–5,000</div>
+      <div style="font-size:13px;color:var(--muted);">平板 + 支架 + RFID 发卡器</div>
+    </div>
+    <div class="card" style="padding:20px;">
+      <div style="font-size:22px;margin-bottom:8px;">📅</div>
+      <div style="font-weight:700;margin-bottom:4px;">年度软件总成本</div>
+      <div style="font-size:22px;font-weight:800;color:var(--blue);">CAD $1,440–14,400</div>
+      <div style="font-size:13px;color:var(--muted);">WebRezPro 最低；Mews 最高</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ADVICE -->
+<div id="advice" class="section">
+  <div class="section-title">定价建议 <span>— 如果你要做一个新产品</span></div>
+  <div class="section-sub">基于市场调研，针对切入加拿大中小型独立酒店市场的新 PMS 产品的定价策略建议</div>
+
+  <div class="rec-grid">
+    <div class="rec-card">
+      <div class="rec-type">入门方案</div>
+      <h3>Starter</h3>
+      <div class="rec-price">$99 <span>CAD/月</span></div>
+      <ul>
+        <li>核心 PMS（预订/房态/前台）</li>
+        <li>直销预订引擎</li>
+        <li>3 个主流 OTA 渠道</li>
+        <li>GST/HST 自动计算</li>
+        <li>基础报表</li>
+        <li>邮件模板与自动通知</li>
+      </ul>
+      <div class="rec-note">适合 1–15 间房的精品民宿/B&amp;B，低于 WebRezPro 最低门槛吸引最小用户</div>
+    </div>
+    <div class="rec-card featured">
+      <div class="rec-type">⭐ 主打方案（推荐）</div>
+      <h3>Professional</h3>
+      <div class="rec-price">$12 <span>CAD/房/月</span></div>
+      <ul>
+        <li>Starter 全部功能</li>
+        <li>无限 OTA 渠道（含 Airbnb）</li>
+        <li>手机预办理 Check-in（无需 App）</li>
+        <li>动态定价建议</li>
+        <li>GST/HST/QST 全省税率</li>
+        <li>英法双语界面</li>
+        <li>PIPEDA 合规工具</li>
+        <li>80+ 报表，Moneris/Interac 支付</li>
+      </ul>
+      <div class="rec-note">20间房酒店约 $240/月，50间房约 $600/月。比 WebRezPro 贵但功能更完整，比 Mews/Cloudbeds 便宜且本地化更好</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-type">高级方案</div>
+      <h3>Enterprise</h3>
+      <div class="rec-price">$18 <span>CAD/房/月</span></div>
+      <ul>
+        <li>Professional 全部功能</li>
+        <li>Kiosk 模式（平板自助机）</li>
+        <li>AI 动态定价引擎</li>
+        <li>竞对价格监控</li>
+        <li>多物业统一管理</li>
+        <li>Law 25 合规工具（魁北克）</li>
+        <li>专属客户成功经理</li>
+        <li>API 访问</li>
+        <li>自定义集成</li>
+      </ul>
+      <div class="rec-note">20间房约 $360/月，50间房约 $900/月。与 Mews 正面竞争，靠加拿大本地化和 Law 25 合规形成差异化</div>
+    </div>
+  </div>
+
+  <div class="advice-box">
+    <h3>核心竞争策略</h3>
+    <div class="advice-items">
+      <div class="advice-item">
+        <div class="advice-num">1</div>
+        <div class="advice-text">
+          <h4>本地化是护城河</h4>
+          <p>国际产品（Mews/Cloudbeds）在加拿大的最大弱点是：税务配置复杂、无本地支持团队、不懂 PIPEDA/Law 25。你的产品应该做到"开箱即合规"——选省份自动设定税率，内置 Law 25 同意管理，Moneris/Interac 原生支持。这是本土产品唯一能防御国际巨头的壁垒。</p>
+        </div>
+      </div>
+      <div class="advice-item">
+        <div class="advice-num">2</div>
+        <div class="advice-text">
+          <h4>定价策略：按房计费，透明公示</h4>
+          <p>市场上只有 WebRezPro 透明公示价格，其余全部询价。这是痛点——小型酒店主不愿意"先预约演示再谈价格"。公示价格本身就是差异化，能降低获客摩擦。按房计费（CAD $12/房/月）比按方案包更容易理解，酒店业主能直接算出自己要付多少。</p>
+        </div>
+      </div>
+      <div class="advice-item">
+        <div class="advice-num">3</div>
+        <div class="advice-text">
+          <h4>手机预办理 Check-in 是最值钱的功能</h4>
+          <p>手机预办理 Check-in（无需 App，短信链接）是宾客感知最强的功能，能成为销售卖点。Kiosk 硬件复杂、成本高，可以先做软件端，与第三方 Kiosk 厂商做 API 集成，自己不做硬件。等用户基数够了再考虑自研。</p>
+        </div>
+      </div>
+      <div class="advice-item">
+        <div class="advice-num">4</div>
+        <div class="advice-text">
+          <h4>切入口：魁北克独立酒店</h4>
+          <p>魁北克是国际竞品最难做的市场：需要法语界面、QST 税率、Law 25 PIA 合规。WebRezPro 和 RoomKey 做了但法语体验一般，国际产品几乎没有针对 Law 25 的解决方案。一个在魁北克做到"原生法语 + Law 25 开箱即用"的 PMS，对魁北克独立酒店主来说几乎没有替代品。</p>
+        </div>
+      </div>
+      <div class="advice-item">
+        <div class="advice-num">5</div>
+        <div class="advice-text">
+          <h4>支付是关键收入来源</h4>
+          <p>所有主流 PMS 都有自己的支付处理，约 2–3% 手续费。对于月流水 $100K 的50间房酒店，支付佣金能带来 $2,000–3,000/月的收入，远超软件订阅费。必须尽早上线自己的支付产品（或接 Moneris/Stripe 白标），把支付做成主要利润中心。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+<div id="offline" class="section">
+  <div class="section-title">离线方案 <span>— 断网时如何保障运营</span></div>
+  <div class="section-sub">Mews 的处理方式，以及自建全 Web PMS 的正确离线设计路径</div>
+  <div class="offline-grid">
+    <div>
+      <div class="callout" style="background:#fee2e2;border-color:#ef4444;color:#991b1b;margin-top:0;margin-bottom:20px;">
+        <strong>Mews 官方立场：不支持真正离线</strong>Mews 是纯云端 SaaS，断网后所有核心操作（入住/退房/结账/支付）均无法执行。官方应对方案是提前导出应急报表作为纸质备份。
+      </div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:12px;">Mews 应急报表（建议每日定时导出）</h3>
+      <table class="offline-report-table">
+        <thead><tr><th>报表名称</th><th>断网时用途</th></tr></thead>
+        <tbody>
+          <tr><td>Guests In-House Report</td><td>在住客人名单、消费、余额</td></tr>
+          <tr><td>Space Status Report</td><td>客房状态（前台 &amp; 客房部）</td></tr>
+          <tr><td>Reservation Report</td><td>所有活跃预订详情</td></tr>
+          <tr><td>Accounting Ledger</td><td>待收/待退款记录</td></tr>
+          <tr><td>Availability &amp; Occupancy</td><td>房态和入住率（应对新询价）</td></tr>
+        </tbody>
+      </table>
+      <div class="callout" style="margin-top:16px;">
+        <strong>POS 特殊机制</strong>POS 断网报错后，网络恢复 24 小时内可点击 RETRY 重新推送账单到 PMS；超过 24 小时则需手动录入。
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:12px;">自建 Web PMS 的正确离线设计</h3>
+      <div class="offline-step">
+        <div class="step-icon">🔄</div>
+        <div><h5>Service Worker 拦截请求</h5><p>断网时拦截所有 API 请求，转为读取本地缓存</p></div>
+      </div>
+      <div style="text-align:center;color:var(--muted);font-size:18px;padding:4px;">↓</div>
+      <div class="offline-step">
+        <div class="step-icon">💾</div>
+        <div><h5>IndexedDB 本地存储（只读数据）</h5><p>缓存关键数据：预订列表、当日在住客人、房态、价格表</p></div>
+      </div>
+      <div style="text-align:center;color:var(--muted);font-size:18px;padding:4px;">↓</div>
+      <div class="offline-step">
+        <div class="step-icon">📋</div>
+        <div><h5>操作队列化（Background Sync）</h5><p>离线期间的非库存操作暂存队列，网络恢复自动同步</p></div>
+      </div>
+      <div style="text-align:center;color:var(--muted);font-size:18px;padding:4px;">↓</div>
+      <div class="offline-step">
+        <div class="step-icon">🔀</div>
+        <div><h5>服务器冲突合并</h5><p>按时间戳解决冲突；涉及库存的写操作（卖房）不允许离线执行</p></div>
+      </div>
+      <div class="callout" style="margin-top:16px;background:#fee2e2;border-color:#ef4444;color:#991b1b;">
+        <strong>⛔ 关键约束</strong>涉及卖房（库存分配）的操作不能在离线时执行，否则会导致超卖。离线模式只支持查询和非库存写操作。
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+<div id="ota" class="section">
+  <div class="section-title">OTA 渠道管理 <span>— 直连 vs 中间层</span></div>
+  <div class="section-sub">自建 PMS 如何接入 Booking.com、Expedia、Airbnb — 接入现实与推荐方案</div>
+  <div class="ota-status-grid">
+    <div class="ota-card closed">
+      <h4>Booking.com</h4>
+      <span class="ota-status">⛔ 暂停新 Partner 申请</span>
+      <p>协议：OTA XML + B.XML 双格式并存<br>当前状态：Connectivity Partner Program 已暂停接受新申请，无明确重开时间表</p>
+    </div>
+    <div class="ota-card restricted">
+      <h4>Airbnb</h4>
+      <span class="ota-status">⚠️ 实质封闭直连</span>
+      <p>协议：REST API（非 OTA XML）<br>2025年仅 34 家认证合作商可直连，个人/初创项目无法申请 API Key</p>
+    </div>
+    <div class="ota-card open">
+      <h4>Expedia (EQC)</h4>
+      <span class="ota-status">✓ 可申请，周期较长</span>
+      <p>协议：XML（AvailRateUpdateRQ 格式）<br>通过 Expedia Group 开发者平台申请，需 PCI 合规审计，认证周期约 3–6 个月</p>
+    </div>
+  </div>
+  <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px;">推荐方案：通过 Channel Manager 中间层接入</h3>
+  <div class="channel-compare">
+    <div class="channel-card recommended">
+      <div style="font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">⭐ 开发者首选</div>
+      <h4>Channex</h4>
+      <div class="channel-price">$130 <span style="font-size:14px;font-weight:400;color:var(--muted);">/月 平台费</span></div>
+      <div class="channel-sub">+ $7/物业/月 · 支持白标方案</div>
+      <ul>
+        <li>覆盖 400+ OTA（含 Booking.com、Expedia、Airbnb、Vrbo、Agoda）</li>
+        <li>单一 REST/JSON API，对接一次覆盖所有渠道</li>
+        <li>集成周期：2–4 周</li>
+        <li>支持 Pull 轮询 + Webhook Push 双模式</li>
+        <li>99.9% SLA，响应 &lt;100ms</li>
+        <li>GDPR + PCI DSS 合规</li>
+        <li>白标方案：可用自己的品牌对外</li>
+      </ul>
+    </div>
+    <div class="channel-card">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">规模化后升级</div>
+      <h4>SiteMinder</h4>
+      <div class="channel-price">$85–129 <span style="font-size:14px;font-weight:400;color:var(--muted);">/月</span></div>
+      <div class="channel-sub">+ PMS 集成安装费 $500–3,000</div>
+      <ul>
+        <li>覆盖 450+ OTA，行业领导者</li>
+        <li>Channels Plus API（REST/JSON）</li>
+        <li>API 质量更高，适合大规模部署</li>
+        <li>完善的合规认证体系</li>
+        <li>适合物业数量增长到 50+ 后升级</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:24px;">
+    <strong>为什么不建议自研直连？</strong>Booking.com 关门，Airbnb 封闭，只有 Expedia 可走但需 3–6 个月认证。维护多套 XML 协议（OTA XML、B.XML、Expedia EQC、Airbnb REST）需要 2–3 名工程师专职，超卖竞态条件处理极复杂。Channex $130/月远低于自研成本，规模到 100+ 物业后再评估是否直连。
+  </div>
+</div>
+
+<hr class="divider">
+<div id="journey" class="section">
+  <div class="section-title">宾客旅程功能模块 <span>— 全 Web PMS 完整功能清单</span></div>
+  <div class="section-sub">按宾客从发现酒店到离店后的完整旅程，梳理自建 PMS 所需的全部功能模块</div>
+
+  <!-- Phase 1 -->
+  <div class="journey-phase">
+    <div class="journey-phase-header" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);">
+      <div class="phase-num" style="background:#1e4db7;">1</div>
+      <div>
+        <h3>发现与预订</h3>
+        <div class="phase-sub">宾客通过 OTA 或官网找到酒店并完成预订</div>
+      </div>
+    </div>
+    <div class="phase-modules">
+      <div class="phase-module">
+        <h4>🛒 直销预订引擎</h4>
+        <ul>
+          <li>官网嵌入式日历选房</li>
+          <li>房型展示、图片、价格对比</li>
+          <li>促销码 / 会员价</li>
+          <li>多语言支持（英/法/中）</li>
+          <li>Stripe / Moneris 支付集成</li>
+          <li>预订确认邮件自动发送</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>📡 OTA 渠道管理器</h4>
+        <ul>
+          <li>Channex API 集成（400+ OTA）</li>
+          <li>实时 ARI 同步（房态/价格/库存）</li>
+          <li>多渠道超卖防护</li>
+          <li>渠道 Webhook 接收与处理</li>
+          <li>预订自动导入 PMS</li>
+          <li>渠道佣金追踪</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>💰 价格与收益管理</h4>
+        <ul>
+          <li>多房型基础价格设置</li>
+          <li>时段定价（旺季/淡季/节假日）</li>
+          <li>最小/最大入住天数限制</li>
+          <li>渠道差异化定价</li>
+          <li>入住率联动调价规则</li>
+          <li>价格推送到所有渠道</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div class="journey-phase">
+    <div class="journey-phase-header" style="background:linear-gradient(135deg,#f0fdfa,#ccfbf1);">
+      <div class="phase-num" style="background:#0d9488;">2</div>
+      <div>
+        <h3>入住前 Pre-Arrival</h3>
+        <div class="phase-sub">入住前 1–3 天的自动化沟通与准备</div>
+      </div>
+    </div>
+    <div class="phase-modules">
+      <div class="phase-module">
+        <h4>📧 自动化沟通</h4>
+        <ul>
+          <li>预订确认邮件（即时）</li>
+          <li>入住前提醒邮件（提前 24–72h）</li>
+          <li>短信提醒（Twilio 集成）</li>
+          <li>邮件模板管理</li>
+          <li>取消/修改通知</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>📱 Web 预办理入住</h4>
+        <ul>
+          <li>免 App 浏览器端预登记</li>
+          <li>证件信息提前采集</li>
+          <li>信用卡预授权</li>
+          <li>同意书/隐私政策电子签名</li>
+          <li>房型升级自助选择</li>
+          <li>特殊需求备注（加床/禁烟）</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>🎁 升级与增值销售</h4>
+        <ul>
+          <li>早餐套餐附加购买</li>
+          <li>房型升级邀约（Upsell）</li>
+          <li>接送机服务预订</li>
+          <li>景点门票合作推荐</li>
+          <li>停车位预订</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div class="journey-phase">
+    <div class="journey-phase-header" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);">
+      <div class="phase-num" style="background:#16a34a;">3</div>
+      <div>
+        <h3>Check-in 入住</h3>
+        <div class="phase-sub">前台办理、自助机、移动端多渠道入住</div>
+      </div>
+    </div>
+    <div class="phase-modules">
+      <div class="phase-module">
+        <h4>🖥️ 前台 Check-in（员工端）</h4>
+        <ul>
+          <li>到店搜索（姓名/预订号/手机）</li>
+          <li>预订详情确认与修改</li>
+          <li>证件信息录入</li>
+          <li>信用卡预授权（Moneris/Stripe）</li>
+          <li>房间分配（手动 or 自动）</li>
+          <li>RFID 房卡编程（USB 读写器）</li>
+          <li>欢迎信息打印</li>
+          <li>Walk-in 新建预订</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>📲 移动端 / Web Check-in（客人端）</h4>
+        <ul>
+          <li>浏览器免 App 完成入住</li>
+          <li>证件拍照上传</li>
+          <li>签名确认</li>
+          <li>房间信息推送</li>
+          <li>发送物理房卡提取指引</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>🏧 自助 Kiosk（平板机）</h4>
+        <ul>
+          <li>触屏预订查找</li>
+          <li>护照/证件扫描</li>
+          <li>信用卡刷卡预授权</li>
+          <li>RFID 房卡打印/激活</li>
+          <li>语言切换（英/法）</li>
+          <li>前台远程协助按钮</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 4 -->
+  <div class="journey-phase">
+    <div class="journey-phase-header" style="background:linear-gradient(135deg,#faf5ff,#ede9fe);">
+      <div class="phase-num" style="background:#7c3aed;">4</div>
+      <div>
+        <h3>在住期间 In-Stay</h3>
+        <div class="phase-sub">住客在酒店期间的服务与运营管理</div>
+      </div>
+    </div>
+    <div class="phase-modules">
+      <div class="phase-module">
+        <h4>🧾 账单管理（Folio）</h4>
+        <ul>
+          <li>客房费用自动记账</li>
+          <li>餐饮/Mini Bar 附加收费</li>
+          <li>POS 账单转移到房间</li>
+          <li>团队主账单 / 分账</li>
+          <li>公司直付设置</li>
+          <li>实时账单查看（客人端）</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>🛏️ 房态与分配</h4>
+        <ul>
+          <li>Timeline 视图（横轴日期/纵轴房间）</li>
+          <li>拖拽调整住客/房间</li>
+          <li>清洁状态标记（脏/净/待检）</li>
+          <li>维修房/超售房标记</li>
+          <li>换房操作</li>
+          <li>临时延住处理</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>🧹 客房服务管理</h4>
+        <ul>
+          <li>每日清洁任务自动生成</li>
+          <li>客房员工工单分配</li>
+          <li>清洁完成状态更新</li>
+          <li>清洁优先级（VIP/即将入住）</li>
+          <li>客人报修提交</li>
+          <li>工程维修工单跟踪</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>💬 住客沟通</h4>
+        <ul>
+          <li>站内消息推送</li>
+          <li>短信双向沟通</li>
+          <li>服务请求接收与处理</li>
+          <li>叫醒服务设置</li>
+          <li>餐厅/SPA 预约</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 5 -->
+  <div class="journey-phase">
+    <div class="journey-phase-header" style="background:linear-gradient(135deg,#fff7ed,#ffedd5);">
+      <div class="phase-num" style="background:#f97316;">5</div>
+      <div>
+        <h3>退房 Check-out</h3>
+        <div class="phase-sub">结账、收款、离店完成</div>
+      </div>
+    </div>
+    <div class="phase-modules">
+      <div class="phase-module">
+        <h4>🧮 账单核查</h4>
+        <ul>
+          <li>最终账单预览</li>
+          <li>争议费用快速删除/调整</li>
+          <li>分账 / 拆单</li>
+          <li>公司账单与个人账单分离</li>
+          <li>提前发送账单到客人邮箱</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>🍁 加拿大税务计算</h4>
+        <ul>
+          <li>GST（5%）自动计算</li>
+          <li>HST（省级，13–15%）</li>
+          <li>QST（魁北克，9.975%）</li>
+          <li>旅游税（部分城市）</li>
+          <li>税务发票生成与打印</li>
+          <li>GST/HST 号码显示</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>💳 支付收款</h4>
+        <ul>
+          <li>信用卡划扣（Moneris/Stripe）</li>
+          <li>预授权转实收</li>
+          <li>现金收款记录</li>
+          <li>部分退款处理</li>
+          <li>电子收据发送</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>🚪 离店操作</h4>
+        <ul>
+          <li>Web / Kiosk 自助退房</li>
+          <li>房卡自动失效</li>
+          <li>房间设为待清洁状态</li>
+          <li>押金退还处理</li>
+          <li>行李寄存记录</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 6 -->
+  <div class="journey-phase">
+    <div class="journey-phase-header" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);">
+      <div class="phase-num" style="background:#f0a500;">6</div>
+      <div>
+        <h3>离店后 Post-Stay</h3>
+        <div class="phase-sub">口碑管理与客人关系维护</div>
+      </div>
+    </div>
+    <div class="phase-modules">
+      <div class="phase-module">
+        <h4>⭐ 满意度收集</h4>
+        <ul>
+          <li>离店后自动发送满意度调查</li>
+          <li>Google Reviews 引导链接</li>
+          <li>TripAdvisor 评价邀请</li>
+          <li>差评预警（提前拦截）</li>
+          <li>满意度数据汇总报表</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>👤 客人档案</h4>
+        <ul>
+          <li>入住历史记录</li>
+          <li>偏好标签（楼层/枕头/过敏）</li>
+          <li>VIP / 黑名单标记</li>
+          <li>消费历史与总额</li>
+          <li>PIPEDA 合规数据管理</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>💸 退款与争议</h4>
+        <ul>
+          <li>退款申请处理流程</li>
+          <li>信用卡争议记录</li>
+          <li>OTA 渠道退款协调</li>
+          <li>退款审批权限控制</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 7 -->
+  <div class="journey-phase">
+    <div class="journey-phase-header" style="background:linear-gradient(135deg,var(--navy),var(--navy2));">
+      <div class="phase-num" style="background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);">7</div>
+      <div>
+        <h3 style="color:white;">后台管理 Backend Operations</h3>
+        <div class="phase-sub" style="color:#94a3b8;">日常运营管理与数据分析</div>
+      </div>
+    </div>
+    <div class="phase-modules">
+      <div class="phase-module">
+        <h4>📅 预订管理</h4>
+        <ul>
+          <li>Timeline 视图（核心 UI）</li>
+          <li>日历/列表双视图</li>
+          <li>批量操作（集团预订）</li>
+          <li>等待列表管理</li>
+          <li>修改/取消/No-show 处理</li>
+          <li>房型超售设置</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>📊 财务与报表</h4>
+        <ul>
+          <li>Night Audit 夜审自动化</li>
+          <li>日/周/月收入报表</li>
+          <li>RevPAR / ADR / 入住率</li>
+          <li>税务报表（GST/HST/QST）</li>
+          <li>OTA 佣金对账</li>
+          <li>应收账款管理</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>🏨 房型与价格配置</h4>
+        <ul>
+          <li>房型/床型/楼层管理</li>
+          <li>房间特征标签</li>
+          <li>价格表维护</li>
+          <li>限制规则（最短住宿等）</li>
+          <li>超售系数配置</li>
+        </ul>
+      </div>
+      <div class="phase-module">
+        <h4>👥 员工与权限</h4>
+        <ul>
+          <li>角色权限管理（前台/主管/客房）</li>
+          <li>操作日志审计</li>
+          <li>班次记录</li>
+          <li>多物业账号管理</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MVP Roadmap -->
+  <div class="callout" style="margin-top:32px;background:linear-gradient(135deg,#eff6ff,#f0fdf4);border-color:var(--blue);">
+    <strong style="font-size:16px;">自建 PMS MVP 分阶段路线图</strong>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:16px;">
+      <div style="background:white;border-radius:10px;padding:16px;border:1px solid var(--border);">
+        <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">P1 — 第一个月</div>
+        <div style="font-size:13px;color:var(--text);line-height:1.8;">✓ 手动预订录入<br>✓ 前台 Check-in/out<br>✓ 房态 Timeline 视图<br>✓ 账单 + 加拿大税</div>
+      </div>
+      <div style="background:white;border-radius:10px;padding:16px;border:1px solid var(--border);">
+        <div style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">P2 — 第 2 个月</div>
+        <div style="font-size:13px;color:var(--text);line-height:1.8;">✓ Channex OTA 接入<br>✓ Stripe / Moneris 支付<br>✓ 客房清洁模块<br>✓ Night Audit 夜审</div>
+      </div>
+      <div style="background:white;border-radius:10px;padding:16px;border:1px solid var(--border);">
+        <div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">P3 — 第 3 个月</div>
+        <div style="font-size:13px;color:var(--text);line-height:1.8;">✓ Web 预办理入住<br>✓ 自动化邮件通知<br>✓ 客人档案 &amp; 标签<br>✓ 基础收益报表</div>
+      </div>
+      <div style="background:white;border-radius:10px;padding:16px;border:1px solid var(--border);">
+        <div style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">P4 — 第 4 个月</div>
+        <div style="font-size:13px;color:var(--text);line-height:1.8;">✓ Kiosk 自助机<br>✓ 多物业管理<br>✓ 满意度收集<br>✓ 高级收益管理</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>加拿大酒店管理系统调研报告</span> · 基于官网实地调研整理 · 2026年6月 · 数据仅供参考，实际价格以供应商报价为准
+</div>
+
+</body>
+</html>
